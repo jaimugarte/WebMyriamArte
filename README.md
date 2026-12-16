@@ -82,9 +82,10 @@ python3 -m http.server 8000   # → http://localhost:8000
 ```
 
 ## Pendiente de contenido
-- [ ] Email y WhatsApp reales (Pages CMS → Textos y contacto)
-- [ ] Títulos, técnica, medidas, año y precio reales de cada obra
-- [ ] Biografía real
+- [x] Catálogo real importado de su web de Framer (21 obras, precios y vendidas) — confirmar con Myriam que sigue al día
+- [x] WhatsApp real (+34 610 873 515). Sin email: el formulario envía por WhatsApp
+- [ ] Email de contacto (opcional)
+- [ ] Año y una breve descripción de cada obra (opcional)
 - [ ] Más obras, con fotos de frente y buena luz
 - [ ] Dominio propio (p. ej. myriamarte.com) → si se añade, cambiar también la URL de redirección en los enlaces de Stripe
 

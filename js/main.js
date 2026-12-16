@@ -33,6 +33,7 @@
   };
 
   /* ---------- Enlaces de contacto ---------- */
+  const telefono = (n) => String(n).replace(/^34(\d{3})(\d{3})(\d{3})$/, "+34 $1 $2 $3");
   const waLink = (texto) => `https://wa.me/${AJ.whatsapp}?text=${encodeURIComponent(texto)}`;
 
   const aplicarAjustes = () => {
@@ -52,6 +53,10 @@
       $("#bio").innerHTML = AJ.biografia.split(/\n\s*\n/).map((p) => `<p>${esc(p.trim())}</p>`).join("");
     }
     if (AJ.email) $$(".js-email").forEach((a) => { a.href = `mailto:${AJ.email}`; a.textContent = AJ.email; });
+    else $$(".js-email").forEach((a) => { a.closest("li").hidden = true; });
+    if (AJ.whatsapp) $$(".js-whatsapp-label").forEach((a) => { a.textContent = `WhatsApp · ${telefono(AJ.whatsapp)}`; });
+    if (!AJ.email && AJ.whatsapp) $("#form-hint").textContent = "Se abrirá WhatsApp con tu mensaje preparado.";
+    if (AJ.nombre) $$(".js-nombre").forEach((el) => { el.textContent = AJ.nombre; });
     const waLi = $(".js-whatsapp")?.closest("li");
     if (AJ.whatsapp) {
       $$(".js-whatsapp").forEach((a) => { a.href = waLink("Hola Myriam, he visto tu web y me gustaría hablar contigo."); });
@@ -204,6 +209,11 @@
     });
     if (!ok) return;
     contar("contacto/enviado", `Formulario: ${form.asunto.value}`);
+    if (!AJ.email && AJ.whatsapp) {
+      const texto = `${form.asunto.value}\n\n${form.mensaje.value.trim()}\n\n— ${form.nombre.value.trim()} (${form.email.value.trim()})`;
+      window.open(waLink(texto), "_blank", "noopener");
+      return;
+    }
     const asunto = `[Web] ${form.asunto.value} — ${form.nombre.value.trim()}`;
     const cuerpo = `${form.mensaje.value.trim()}\n\n—\n${form.nombre.value.trim()}\n${form.email.value.trim()}`;
     location.href = `mailto:${AJ.email}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;

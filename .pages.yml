@@ -85,10 +85,16 @@ content:
     path: content/ajustes.json
     format: json
     fields:
+      - name: nombre
+        label: Nombre de la artista
+        type: string
+      - name: ciudad
+        label: Ciudad
+        type: string
       - name: email
         label: Email de contacto
         type: string
-        required: true
+        description: Si lo dejas vacío, el formulario de contacto envía el mensaje por WhatsApp.
       - name: whatsapp
         label: WhatsApp
         type: string

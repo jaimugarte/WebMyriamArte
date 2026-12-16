@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Myriam Arte · Pintura de paisaje y textura</title>
-  <meta name="description" content="Obra original de Myriam: paisajes de luz y bruma, óleo y relieve sobre lienzo. Venta de cuadros, encargos y colaboración con galerías.">
+  <title>Myriam A. Bris · Pintura original · Madrid</title>
+  <meta name="description" content="Los cuadros de Myriam A. Bris: paisajes de luz y bruma, aves y flores en relieve. Obra original desde Madrid. Venta, encargos y galerías.">
   <meta name="theme-color" content="#f4efe7">
 
-  <meta property="og:title" content="Myriam Arte · Pintura de paisaje y textura">
+  <meta property="og:title" content="Los cuadros de Myriam A. Bris">
   <meta property="og:description" content="Paisajes de luz y bruma. Obra original disponible, encargos y galerías.">
-  <meta property="og:image" content="img/obras/barcas.jpg">
+  <meta property="og:image" content="img/obras/los-pescadores-v2.jpg">
   <meta property="og:type" content="website">
 
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f4efe7'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-style='italic' font-size='38' text-anchor='middle' fill='%23a8844a'%3EM%3C/text%3E%3C/svg%3E">
@@ -27,9 +27,9 @@
   <!-- ============ CABECERA ============ -->
   <header class="header" id="top">
     <div class="header__inner">
-      <a href="#top" class="logo" aria-label="Myriam Arte, inicio">
+      <a href="#top" class="logo" aria-label="Myriam A. Bris, inicio">
         <span class="logo__name">Myriam</span>
-        <span class="logo__sub">Arte</span>
+        <span class="logo__sub">A. Bris</span>
       </a>
 
       <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
@@ -51,7 +51,7 @@
     <!-- ============ PORTADA ============ -->
     <section class="hero">
       <div class="hero__text reveal">
-        <p class="eyebrow">Pintura original · Óleo y textura</p>
+        <p class="eyebrow">Pintura original · Madrid</p>
         <h1><span id="hero-t1">Paisajes de luz</span><br><em id="hero-t2">y silencio</em></h1>
         <p class="hero__lead" id="hero-text">
           Horizontes que se disuelven en la bruma, agua quieta y destellos de oro.
@@ -63,7 +63,7 @@
         </div>
       </div>
       <figure class="hero__art reveal">
-        <img id="hero-img" src="img/obras/barcas.jpg" alt="Cuadro de Myriam" width="1200" height="1220" fetchpriority="high">
+        <img id="hero-img" src="img/obras/los-pescadores-v2.jpg" alt="Cuadro de Myriam A. Bris" width="1600" height="1600" fetchpriority="high">
         <figcaption id="hero-cap"></figcaption>
       </figure>
     </section>
@@ -107,13 +107,13 @@
       <div class="artista__grid">
         <div class="artista__text reveal">
           <p class="eyebrow">La artista</p>
-          <h2>Myriam</h2>
+          <h2>Myriam A. Bris</h2>
           <div id="bio"></div>
           <a href="https://www.instagram.com/myriam_arte_/" target="_blank" rel="noopener" class="link-arrow js-instagram">Sigue su trabajo en Instagram</a>
         </div>
         <figure class="artista__img reveal">
-          <img src="img/sala.jpg" alt="Dos cuadros de Myriam expuestos en una sala iluminada" loading="lazy" width="1152" height="1536">
-          <figcaption>Obra expuesta en sala</figcaption>
+          <img src="img/sala.jpg" alt="Aurora y Los Pescadores (v.2), de Myriam A. Bris, expuestos en una sala" loading="lazy" width="1152" height="1536">
+          <figcaption>Aurora y Los Pescadores (v.2) en sala</figcaption>
         </figure>
       </div>
     </section>
@@ -178,8 +178,9 @@
           <h2>Hablemos</h2>
           <p>¿Te interesa una obra, un encargo o una colaboración? Escribe y Myriam te responderá personalmente.</p>
           <ul class="contacto__links">
+            <li><a class="js-whatsapp js-whatsapp-label" href="#" target="_blank" rel="noopener">WhatsApp</a></li>
             <li><a class="js-email" href="#">Email</a></li>
-            <li><a class="js-whatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><span class="contacto__place">Madrid, España</span></li>
             <li><a class="js-instagram js-instagram-label" href="https://www.instagram.com/myriam_arte_/" target="_blank" rel="noopener">Instagram · @myriam_arte_</a></li>
           </ul>
         </div>
@@ -199,15 +200,15 @@
           </label>
           <label>Mensaje<textarea name="mensaje" rows="5" id="mensaje" required></textarea></label>
           <button type="submit" class="btn btn--light">Enviar mensaje</button>
-          <p class="form__hint">Se abrirá tu aplicación de correo con el mensaje preparado.</p>
+          <p class="form__hint" id="form-hint">Se abrirá tu aplicación de correo con el mensaje preparado.</p>
         </form>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <span class="logo logo--small"><span class="logo__name">Myriam</span><span class="logo__sub">Arte</span></span>
-    <p>© <span id="year"></span> Myriam Arte · Todas las obras son originales y están protegidas por derechos de autor.</p>
+    <span class="logo logo--small"><span class="logo__name">Myriam</span><span class="logo__sub">A. Bris</span></span>
+    <p>© <span id="year"></span> Myriam A. Bris · Madrid · Todas las obras son originales y están protegidas por derechos de autor.</p>
   </footer>
 
   <!-- ============ FICHA DE OBRA (modal) ============ -->

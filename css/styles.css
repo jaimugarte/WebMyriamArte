@@ -250,6 +250,8 @@ p { margin: 0 0 1.1em; }
 .contacto__links li { border-top: 1px solid rgba(244, 239, 231, .15); }
 .contacto__links li:last-child { border-bottom: 1px solid rgba(244, 239, 231, .15); }
 .contacto__links a { display: flex; justify-content: space-between; padding: 1rem 0; text-decoration: none; transition: color .3s, padding .3s; }
+.contacto__place { display: block; padding: 1rem 0; color: #cfc6b8; }
+#bio p:first-child { font-family: var(--serif); font-style: italic; font-size: 1.35rem; color: var(--tinta); line-height: 1.4; }
 .contacto__links a::after { content: "→"; color: #cfb27c; }
 .contacto__links a:hover { color: #cfb27c; padding-left: .4rem; }
 
