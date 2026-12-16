@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Myriam Arte · Pintura de paisaje y textura</title>
+  <meta name="description" content="Obra original de Myriam: paisajes de luz y bruma, óleo y relieve sobre lienzo. Venta de cuadros, encargos y colaboración con galerías.">
+  <meta name="theme-color" content="#f4efe7">
+
+  <meta property="og:title" content="Myriam Arte · Pintura de paisaje y textura">
+  <meta property="og:description" content="Paisajes de luz y bruma. Obra original disponible, encargos y galerías.">
+  <meta property="og:image" content="img/obras/barcas.jpg">
+  <meta property="og:type" content="website">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23f4efe7'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-style='italic' font-size='38' text-anchor='middle' fill='%23a8844a'%3EM%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script>document.documentElement.classList.add("js")</script>
+</head>
+<body>
+
+  <a class="skip" href="#obra">Saltar al contenido</a>
+
+  <!-- ============ CABECERA ============ -->
+  <header class="header" id="top">
+    <div class="header__inner">
+      <a href="#top" class="logo" aria-label="Myriam Arte, inicio">
+        <span class="logo__name">Myriam</span>
+        <span class="logo__sub">Arte</span>
+      </a>
+
+      <button class="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span>
+      </button>
+
+      <nav class="nav" id="nav">
+        <a href="#obra">Obra</a>
+        <a href="#artista">La artista</a>
+        <a href="#galerias">Galerías</a>
+        <a href="#compra">Compra y envíos</a>
+        <a href="#contacto" class="nav__cta">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ PORTADA ============ -->
+    <section class="hero">
+      <div class="hero__text reveal">
+        <p class="eyebrow">Pintura original · Óleo y textura</p>
+        <h1>Paisajes de luz<br><em>y silencio</em></h1>
+        <p class="hero__lead">
+          Horizontes que se disuelven en la bruma, agua quieta y destellos de oro.
+          Obra única pintada a mano, pensada para habitar un espacio.
+        </p>
+        <div class="hero__actions">
+          <a href="#obra" class="btn btn--dark">Ver la obra</a>
+          <a href="#contacto" class="btn btn--ghost">Contactar</a>
+        </div>
+      </div>
+      <figure class="hero__art reveal">
+        <img src="img/obras/barcas.jpg" alt="Cuadro de Myriam: dos barcas doradas sobre un mar en calma bajo un cielo de nubes" width="1200" height="1220" fetchpriority="high">
+        <figcaption>Dos barcas en la bruma</figcaption>
+      </figure>
+    </section>
+
+    <!-- ============ OBRA ============ -->
+    <section class="section" id="obra">
+      <div class="section__head reveal">
+        <p class="eyebrow">Colección</p>
+        <h2>Obra</h2>
+        <p class="section__intro">Cada pieza es original y única. Pulsa sobre un cuadro para ver los detalles o preguntar por él.</p>
+      </div>
+
+      <div class="filters reveal" role="group" aria-label="Filtrar obras">
+        <button class="chip is-active" data-filter="todas">Todas</button>
+        <button class="chip" data-filter="paisaje">Paisaje</button>
+        <button class="chip" data-filter="textura">Textura y relieve</button>
+        <button class="chip" data-filter="disponible">Disponibles</button>
+      </div>
+
+      <div class="gallery" id="gallery" aria-live="polite"></div>
+    </section>
+
+    <!-- ============ AMBIENTE / ENCARGOS ============ -->
+    <section class="ambiente">
+      <figure class="ambiente__img reveal">
+        <img src="img/ambiente.jpg" alt="Cuadro de aves en relieve colgado en un salón luminoso de tonos neutros" loading="lazy" width="700" height="868">
+      </figure>
+      <div class="ambiente__text reveal">
+        <p class="eyebrow">Encargos</p>
+        <h2>Una obra para tu espacio</h2>
+        <p>
+          Además de la obra disponible, Myriam realiza piezas por encargo: adaptadas a las
+          medidas, la luz y la paleta de cada casa, oficina u hotel.
+        </p>
+        <ul class="ticks">
+          <li>Propuesta de color y boceto previo</li>
+          <li>Formatos grandes y dípticos</li>
+          <li>Para particulares, interioristas y proyectos de hostelería</li>
+        </ul>
+        <a href="#contacto" data-asunto="Encargo de obra" class="btn btn--dark js-asunto">Solicitar un encargo</a>
+      </div>
+    </section>
+
+    <!-- ============ LA ARTISTA ============ -->
+    <section class="section artista" id="artista">
+      <div class="artista__grid">
+        <div class="artista__text reveal">
+          <p class="eyebrow">La artista</p>
+          <h2>Myriam</h2>
+          <!-- PROVISIONAL: sustituir por la biografía real de Myriam -->
+          <p>
+            Myriam trabaja el paisaje desde la memoria y la atmósfera: marismas, sotos, mares en calma
+            y cielos cargados de luz. Su obra transita entre el realismo de sus óleos más detallados
+            y una abstracción serena, de capas, veladuras y texturas en relieve.
+          </p>
+          <p>
+            Pinta en su taller, donde cada lienzo se construye lentamente, capa a capa,
+            con tonos terrosos y pequeños destellos dorados.
+          </p>
+          <a href="https://www.instagram.com/myriam_arte_/" target="_blank" rel="noopener" class="link-arrow">Sigue su trabajo en Instagram</a>
+        </div>
+        <figure class="artista__img reveal">
+          <img src="img/sala.jpg" alt="Dos cuadros de Myriam expuestos en una sala iluminada" loading="lazy" width="1152" height="1536">
+          <figcaption>Obra expuesta en sala</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============ GALERÍAS ============ -->
+    <section class="section galerias" id="galerias">
+      <div class="section__head reveal">
+        <p class="eyebrow">Profesionales</p>
+        <h2>Galerías y colaboraciones</h2>
+        <p class="section__intro">Myriam está abierta a exposiciones, representación y proyectos con galerías, interioristas y espacios de arte.</p>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <span class="card__num">01</span>
+          <h3>Exposiciones</h3>
+          <p>Disponibilidad para exposiciones individuales y colectivas, con obra de gran formato.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card__num">02</span>
+          <h3>Dossier de artista</h3>
+          <p>Catálogo actualizado con obra disponible, medidas, técnica y trayectoria, a petición.</p>
+        </article>
+        <article class="card reveal">
+          <span class="card__num">03</span>
+          <h3>Interiorismo</h3>
+          <p>Selección o creación de piezas a medida para proyectos residenciales y de hostelería.</p>
+        </article>
+      </div>
+      <div class="center reveal">
+        <a href="#contacto" data-asunto="Galería / colaboración profesional" class="btn btn--ghost js-asunto">Solicitar dossier</a>
+      </div>
+    </section>
+
+    <!-- ============ COMPRA Y ENVÍOS ============ -->
+    <section class="section compra" id="compra">
+      <div class="section__head reveal">
+        <p class="eyebrow">Cómo comprar</p>
+        <h2>Compra y envíos</h2>
+      </div>
+      <ol class="steps">
+        <li class="reveal">
+          <h3>Elige tu cuadro</h3>
+          <p>Escríbenos desde la ficha de la obra. Te enviamos más fotos, detalles y precio.</p>
+        </li>
+        <li class="reveal">
+          <h3>Reserva</h3>
+          <p>Confirmamos la compra y el pago por transferencia o tarjeta. La obra queda reservada para ti.</p>
+        </li>
+        <li class="reveal">
+          <h3>Envío cuidado</h3>
+          <p>Embalaje profesional y envío asegurado, con certificado de autenticidad firmado.</p>
+        </li>
+      </ol>
+      <p class="note reveal">Envíos a toda España y, bajo consulta, al extranjero. También es posible recoger la obra en el taller.</p>
+    </section>
+
+    <!-- ============ CONTACTO ============ -->
+    <section class="contacto" id="contacto">
+      <div class="contacto__inner">
+        <div class="contacto__text reveal">
+          <p class="eyebrow eyebrow--light">Contacto</p>
+          <h2>Hablemos</h2>
+          <p>¿Te interesa una obra, un encargo o una colaboración? Escribe y Myriam te responderá personalmente.</p>
+          <ul class="contacto__links">
+            <li><a class="js-email" href="#">Email</a></li>
+            <li><a class="js-whatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a></li>
+            <li><a href="https://www.instagram.com/myriam_arte_/" target="_blank" rel="noopener">Instagram · @myriam_arte_</a></li>
+          </ul>
+        </div>
+
+        <form class="form reveal" id="form" novalidate>
+          <div class="form__row">
+            <label>Nombre<input type="text" name="nombre" autocomplete="name" required></label>
+            <label>Email<input type="email" name="email" autocomplete="email" required></label>
+          </div>
+          <label>Motivo
+            <select name="asunto" id="asunto">
+              <option>Interés en una obra</option>
+              <option>Encargo de obra</option>
+              <option>Galería / colaboración profesional</option>
+              <option>Otro</option>
+            </select>
+          </label>
+          <label>Mensaje<textarea name="mensaje" rows="5" id="mensaje" required></textarea></label>
+          <button type="submit" class="btn btn--light">Enviar mensaje</button>
+          <p class="form__hint">Se abrirá tu aplicación de correo con el mensaje preparado.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span class="logo logo--small"><span class="logo__name">Myriam</span><span class="logo__sub">Arte</span></span>
+    <p>© <span id="year"></span> Myriam Arte · Todas las obras son originales y están protegidas por derechos de autor.</p>
+  </footer>
+
+  <!-- ============ FICHA DE OBRA (modal) ============ -->
+  <dialog class="modal" id="modal" aria-labelledby="modal-title">
+    <button class="modal__close" aria-label="Cerrar">×</button>
+    <div class="modal__body">
+      <div class="modal__img"><img id="modal-img" alt=""></div>
+      <div class="modal__info">
+        <p class="badge" id="modal-badge"></p>
+        <h3 id="modal-title"></h3>
+        <p class="modal__meta" id="modal-meta"></p>
+        <p id="modal-desc"></p>
+        <p class="modal__price" id="modal-price"></p>
+        <div class="modal__actions">
+          <a href="#contacto" class="btn btn--dark" id="modal-interes">Me interesa esta obra</a>
+          <a href="#" class="btn btn--ghost" id="modal-wa" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="js/obras.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
