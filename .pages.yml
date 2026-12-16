@@ -1,0 +1,127 @@
+# Configuración del panel de edición (Pages CMS · https://app.pagescms.org)
+# Define qué puede editar Myriam sin tocar código.
+
+media:
+  - name: obras
+    label: Fotos de cuadros
+    input: img/obras
+    output: img/obras
+    extensions: [jpg, jpeg, png, webp]
+
+content:
+  - name: obras
+    label: Cuadros
+    icon: image
+    type: file
+    path: content/obras.json
+    format: json
+    list: true
+    fields:
+      - name: titulo
+        label: Título
+        type: string
+        required: true
+      - name: imagen
+        label: Foto del cuadro
+        type: image
+        required: true
+        description: Foto de frente, recortada al lienzo y con buena luz.
+        options:
+          media: obras
+      - name: estado
+        label: Estado
+        type: select
+        default: disponible
+        options:
+          values:
+            - { value: disponible, label: Disponible }
+            - { value: reservado, label: Reservado }
+            - { value: vendido, label: Vendido }
+      - name: precio
+        label: Precio (€)
+        type: number
+        description: Déjalo vacío para mostrar «Precio a consultar».
+      - name: enlace_compra
+        label: Enlace de pago de Stripe
+        type: string
+        description: Pega aquí el enlace de pago de Stripe (empieza por https://buy.stripe.com/…). Si está vacío, solo se muestra «Me interesa».
+        pattern:
+          regex: '^$|^https://\S+$'
+          message: Debe ser un enlace que empiece por https://
+      - name: tecnica
+        label: Técnica
+        type: string
+        description: "Ejemplo: Óleo sobre lienzo"
+      - name: medidas
+        label: Medidas
+        type: string
+        description: "Ejemplo: 100 × 80 cm"
+      - name: anio
+        label: Año
+        type: number
+      - name: categoria
+        label: Categoría
+        type: select
+        default: paisaje
+        options:
+          values:
+            - { value: paisaje, label: Paisaje }
+            - { value: textura, label: Textura y relieve }
+            - { value: abstracto, label: Abstracto }
+            - { value: otros, label: Otros }
+      - name: descripcion
+        label: Descripción
+        type: text
+      - name: oculto
+        label: Ocultar de la web
+        type: boolean
+        default: false
+        description: Actívalo para quitar el cuadro de la web sin borrarlo.
+
+  - name: ajustes
+    label: Textos y contacto
+    icon: settings
+    type: file
+    path: content/ajustes.json
+    format: json
+    fields:
+      - name: email
+        label: Email de contacto
+        type: string
+        required: true
+      - name: whatsapp
+        label: WhatsApp
+        type: string
+        description: Con prefijo de país y sin espacios ni «+». Ejemplo para España - 34612345678
+        pattern:
+          regex: '^$|^\d{8,15}$'
+          message: Solo números, con prefijo de país (ej. 34612345678)
+      - name: instagram
+        label: Usuario de Instagram
+        type: string
+        description: Sin la @
+      - name: portada_titulo
+        label: Portada · título
+        type: string
+      - name: portada_titulo_destacado
+        label: Portada · segunda línea (en dorado)
+        type: string
+      - name: portada_texto
+        label: Portada · texto
+        type: text
+      - name: portada_imagen
+        label: Portada · cuadro
+        type: image
+        options:
+          media: obras
+      - name: biografia
+        label: Biografía
+        type: text
+        description: Deja una línea en blanco para separar párrafos.
+      - name: envios_texto
+        label: Texto sobre envíos
+        type: text
+      - name: goatcounter
+        label: Código de estadísticas (GoatCounter)
+        type: string
+        description: Lo configura Jaime. Déjalo como está.

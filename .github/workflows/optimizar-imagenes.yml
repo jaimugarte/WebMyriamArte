@@ -1,0 +1,38 @@
+# Reduce automáticamente las fotos que se suben desde el panel
+# (las del móvil pueden pesar 5-10 MB) para que la web cargue rápido.
+name: Optimizar imágenes
+
+on:
+  push:
+    branches: [main]
+    paths: ["img/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: optimizar-imagenes
+  cancel-in-progress: false
+
+jobs:
+  optimizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - run: python .github/scripts/optimizar_imagenes.py img
+      - name: Guardar cambios
+        run: |
+          if [ -n "$(git status --porcelain img)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add img
+            git commit -m "Optimizar imágenes subidas"
+            git push
+          else
+            echo "Nada que optimizar"
+          fi

@@ -52,8 +52,8 @@
     <section class="hero">
       <div class="hero__text reveal">
         <p class="eyebrow">Pintura original · Óleo y textura</p>
-        <h1>Paisajes de luz<br><em>y silencio</em></h1>
-        <p class="hero__lead">
+        <h1><span id="hero-t1">Paisajes de luz</span><br><em id="hero-t2">y silencio</em></h1>
+        <p class="hero__lead" id="hero-text">
           Horizontes que se disuelven en la bruma, agua quieta y destellos de oro.
           Obra única pintada a mano, pensada para habitar un espacio.
         </p>
@@ -63,8 +63,8 @@
         </div>
       </div>
       <figure class="hero__art reveal">
-        <img src="img/obras/barcas.jpg" alt="Cuadro de Myriam: dos barcas doradas sobre un mar en calma bajo un cielo de nubes" width="1200" height="1220" fetchpriority="high">
-        <figcaption>Dos barcas en la bruma</figcaption>
+        <img id="hero-img" src="img/obras/barcas.jpg" alt="Cuadro de Myriam" width="1200" height="1220" fetchpriority="high">
+        <figcaption id="hero-cap"></figcaption>
       </figure>
     </section>
 
@@ -76,12 +76,7 @@
         <p class="section__intro">Cada pieza es original y única. Pulsa sobre un cuadro para ver los detalles o preguntar por él.</p>
       </div>
 
-      <div class="filters reveal" role="group" aria-label="Filtrar obras">
-        <button class="chip is-active" data-filter="todas">Todas</button>
-        <button class="chip" data-filter="paisaje">Paisaje</button>
-        <button class="chip" data-filter="textura">Textura y relieve</button>
-        <button class="chip" data-filter="disponible">Disponibles</button>
-      </div>
+      <div class="filters reveal" id="filters" role="group" aria-label="Filtrar obras"></div>
 
       <div class="gallery" id="gallery" aria-live="polite"></div>
     </section>
@@ -113,17 +108,8 @@
         <div class="artista__text reveal">
           <p class="eyebrow">La artista</p>
           <h2>Myriam</h2>
-          <!-- PROVISIONAL: sustituir por la biografía real de Myriam -->
-          <p>
-            Myriam trabaja el paisaje desde la memoria y la atmósfera: marismas, sotos, mares en calma
-            y cielos cargados de luz. Su obra transita entre el realismo de sus óleos más detallados
-            y una abstracción serena, de capas, veladuras y texturas en relieve.
-          </p>
-          <p>
-            Pinta en su taller, donde cada lienzo se construye lentamente, capa a capa,
-            con tonos terrosos y pequeños destellos dorados.
-          </p>
-          <a href="https://www.instagram.com/myriam_arte_/" target="_blank" rel="noopener" class="link-arrow">Sigue su trabajo en Instagram</a>
+          <div id="bio"></div>
+          <a href="https://www.instagram.com/myriam_arte_/" target="_blank" rel="noopener" class="link-arrow js-instagram">Sigue su trabajo en Instagram</a>
         </div>
         <figure class="artista__img reveal">
           <img src="img/sala.jpg" alt="Dos cuadros de Myriam expuestos en una sala iluminada" loading="lazy" width="1152" height="1536">
@@ -173,15 +159,15 @@
           <p>Escríbenos desde la ficha de la obra. Te enviamos más fotos, detalles y precio.</p>
         </li>
         <li class="reveal">
-          <h3>Reserva</h3>
-          <p>Confirmamos la compra y el pago por transferencia o tarjeta. La obra queda reservada para ti.</p>
+          <h3>Compra o reserva</h3>
+          <p>Paga con tarjeta desde la ficha del cuadro con el botón «Comprar», o resérvalo y paga por transferencia o Bizum.</p>
         </li>
         <li class="reveal">
           <h3>Envío cuidado</h3>
           <p>Embalaje profesional y envío asegurado, con certificado de autenticidad firmado.</p>
         </li>
       </ol>
-      <p class="note reveal">Envíos a toda España y, bajo consulta, al extranjero. También es posible recoger la obra en el taller.</p>
+      <p class="note reveal" id="envios">Envíos a toda España y, bajo consulta, al extranjero. También es posible recoger la obra en el taller.</p>
     </section>
 
     <!-- ============ CONTACTO ============ -->
@@ -194,7 +180,7 @@
           <ul class="contacto__links">
             <li><a class="js-email" href="#">Email</a></li>
             <li><a class="js-whatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a></li>
-            <li><a href="https://www.instagram.com/myriam_arte_/" target="_blank" rel="noopener">Instagram · @myriam_arte_</a></li>
+            <li><a class="js-instagram js-instagram-label" href="https://www.instagram.com/myriam_arte_/" target="_blank" rel="noopener">Instagram · @myriam_arte_</a></li>
           </ul>
         </div>
 
@@ -236,14 +222,25 @@
         <p id="modal-desc"></p>
         <p class="modal__price" id="modal-price"></p>
         <div class="modal__actions">
-          <a href="#contacto" class="btn btn--dark" id="modal-interes">Me interesa esta obra</a>
+          <a href="#" class="btn btn--dark btn--wide" id="modal-comprar" target="_blank" rel="noopener" hidden>Comprar</a>
+          <a href="#contacto" class="btn btn--ghost" id="modal-interes">Me interesa esta obra</a>
           <a href="#" class="btn btn--ghost" id="modal-wa" target="_blank" rel="noopener">WhatsApp</a>
         </div>
+        <p class="modal__secure" id="modal-secure" hidden>Pago seguro con tarjeta, Apple Pay o Google Pay. Envío asegurado y certificado de autenticidad.</p>
       </div>
     </div>
   </dialog>
 
-  <script src="js/obras.js"></script>
+  <!-- ============ AVISO TRAS LA COMPRA ============ -->
+  <dialog class="modal modal--gracias" id="gracias" aria-labelledby="gracias-title">
+    <div class="gracias">
+      <p class="eyebrow">Compra confirmada</p>
+      <h3 id="gracias-title">¡Gracias por tu compra!</h3>
+      <p>Has recibido el justificante de pago por email. Myriam se pondrá en contacto contigo en los próximos días para coordinar el envío de la obra.</p>
+      <button class="btn btn--dark" id="gracias-cerrar">Volver a la web</button>
+    </div>
+  </dialog>
+
   <script src="js/main.js"></script>
 </body>
 </html>

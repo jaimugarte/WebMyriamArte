@@ -185,6 +185,7 @@ p { margin: 0 0 1.1em; }
 .obra__info { display: flex; justify-content: space-between; gap: 1rem; padding-top: .9rem; align-items: baseline; }
 .obra__title { font-family: var(--serif); font-size: 1.35rem; font-weight: 500; line-height: 1.2; }
 .obra__meta { font-size: .85rem; color: var(--tinta-2); margin-top: .15rem; }
+.obra__price { font-family: var(--serif); font-size: 1.1rem; margin-top: .2rem; }
 .obra.is-hidden { display: none; }
 
 .badge {
@@ -303,8 +304,16 @@ p { margin: 0 0 1.1em; }
 .modal__meta { color: var(--tinta-2); font-size: .92rem; border-bottom: 1px solid var(--arena); padding-bottom: 1rem; }
 .modal__price { font-family: var(--serif); font-size: 1.5rem; }
 .modal__actions { display: flex; gap: .8rem; flex-wrap: wrap; margin-top: 1.5rem; }
+.modal__actions .btn--wide { flex: 1 0 100%; }
+.modal__secure { font-size: .8rem; color: var(--tinta-2); margin: 1rem 0 0; }
+.modal__secure::before { content: "🔒 "; }
+.modal--gracias { width: min(520px, 92vw); height: fit-content; max-height: 90vh; }
+.gracias { padding: clamp(2rem, 5vw, 3rem); text-align: center; }
+.gracias p:not(.eyebrow) { color: var(--tinta-2); }
+.gracias .btn { margin-top: 1rem; }
+[hidden] { display: none !important; }
 @media (max-width: 760px) {
-  .modal { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; }
+  .modal:not(.modal--gracias) { width: 100vw; max-width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; }
   .modal__body { grid-template-columns: 1fr; }
   .modal__close { position: fixed; top: calc(.5rem + env(safe-area-inset-top)); }
   .modal__img img { max-height: 60vh; }

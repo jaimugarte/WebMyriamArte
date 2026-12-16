@@ -1,51 +1,94 @@
 # Myriam Arte — web
 
-Web de la pintora Myriam ([@myriam_arte_](https://www.instagram.com/myriam_arte_/)): portfolio, ficha de cada obra, encargos, galerías, compra y contacto.
+Web de la pintora Myriam ([@myriam_arte_](https://www.instagram.com/myriam_arte_/)): portfolio, ficha de cada obra con compra online, encargos, galerías y contacto.
 
-Es una web estática (HTML + CSS + JavaScript, sin dependencias ni compilación), pensada primero para móvil y adaptada a tablet y ordenador.
+Es una web estática (HTML + CSS + JS, sin compilación) pensada primero para móvil. Myriam la gestiona con tres herramientas gratuitas:
+
+| Qué | Herramienta | Dónde |
+|---|---|---|
+| Añadir, editar, ocultar y ordenar cuadros, y cambiar los textos | **Pages CMS** | https://app.pagescms.org |
+| Cobrar y ver pedidos | **Stripe Payment Links** | https://dashboard.stripe.com (y app de Stripe) |
+| Ver visitas y qué cuadros interesan | **GoatCounter** | https://TU-CODIGO.goatcounter.com |
 
 ## Estructura
 
 ```
-index.html        Página completa (todas las secciones)
-css/styles.css    Estilos y paleta
-js/obras.js       ← DATOS: contacto y lista de cuadros (lo que más se edita)
-js/main.js        Galería, filtros, ficha de obra, menú y formulario
-img/obras/        Fotos de los cuadros
-img/              Fotos de ambiente
+index.html                 Página completa
+css/styles.css             Estilos y paleta
+js/main.js                 Carga los contenidos y pinta galería, ficha, filtros, formulario…
+content/obras.json         ← Cuadros (se edita desde Pages CMS)
+content/ajustes.json       ← Textos, contacto, código de estadísticas (Pages CMS)
+img/obras/                 Fotos de los cuadros (se suben desde Pages CMS)
+.pages.yml                 Qué campos ve Myriam en el panel
+.github/workflows/         Reduce automáticamente las fotos grandes que se suben
 ```
 
-## Cómo añadir o cambiar un cuadro
+---
 
-1. Sube la foto a `img/obras/` (JPG, ~1200 px de lado largo, recortada al lienzo).
-2. En `js/obras.js`, copia un bloque `{ ... }` de la lista `OBRAS` y cambia los datos.
-3. `estado` puede ser `"disponible"`, `"reservado"` o `"vendido"`. `precio` en euros o `null` para "Precio a consultar".
+## Puesta en marcha (una sola vez, la hace Jaime)
 
-Cada obra tiene un enlace directo para compartir: `…/#obra-<id>` (p. ej. `#obra-dos-barcas`).
+### 1. Publicar la web (GitHub Pages)
+Repo → **Settings → Pages** → *Source: Deploy from a branch* → `main` / `(root)` → Save.
+La web quedará en `https://jaimugarte.github.io/WebMyriamArte/` (unos minutos).
 
-## Pendiente (contenido provisional)
+### 2. Panel de edición (Pages CMS)
+1. Entra en https://app.pagescms.org con tu cuenta de GitHub e instala la app de Pages CMS **solo** en el repo `WebMyriamArte`.
+2. Abre el proyecto: verás **Cuadros** y **Textos y contacto**.
+3. En **Collaborators**, invita el email de Myriam. Ella entra con un enlace a su correo, sin cuenta de GitHub.
+4. Recomendado: invítate antes con otro email tuyo para ver lo que verá ella.
 
-- [ ] Email y WhatsApp reales en `js/obras.js` (`CONTACTO`)
-- [ ] Títulos, técnica, medidas, año y precio reales de cada obra
-- [ ] Biografía real en la sección "La artista" (`index.html`)
-- [ ] Más obras, con fotos de frente y buena luz
-- [ ] Dominio propio
+Cada vez que se guarda, el cambio se sube al repo y la web se actualiza en 1–2 minutos.
 
-## Ver en local
+### 3. Pagos (Stripe)
+1. Crea la cuenta en https://dashboard.stripe.com/register con los datos de Myriam (autónoma o particular) y su IBAN.
+2. En **Configuración → Branding** sube el nombre "Myriam Arte" y los colores (#2b2620 / #a8844a) para que la página de pago se vea igual que la web.
+3. Activa en **Configuración → Emails** los *recibos de pago exitoso* (al cliente) y las notificaciones de pagos (a Myriam).
+4. Instala la app **Stripe Dashboard** en el móvil de Myriam para recibir avisos de cada venta.
 
-Abre `index.html` en el navegador, o sirve la carpeta:
+**Crear el enlace de un cuadro** (≈ 2 min, lo puede hacer Myriam):
+1. Stripe → **Enlaces de pago → + Nuevo** → *Productos o suscripciones* → producto nuevo con título, foto y precio (pago único, EUR).
+2. Opciones:
+   - ✅ **Recopilar direcciones** → *Direcciones de facturación y envío* → países: España (y los que se quieran).
+   - ✅ **Requerir número de teléfono** (útil para el transportista).
+   - ✅ **Limitar el número de pagos → 1** (es una obra única: el enlace se desactiva tras la venta).
+3. Pestaña **Después del pago** → *No mostrar página de confirmación, redirigir a tu web* →
+   `https://jaimugarte.github.io/WebMyriamArte/?compra=ok`
+4. Crear enlace → copiarlo → en Pages CMS pegarlo en el campo **Enlace de pago de Stripe** del cuadro y poner el **Precio**.
+
+Si un cuadro no tiene enlace, la ficha muestra solo «Me interesa» / WhatsApp (venta por consulta, transferencia o Bizum).
+
+**Cuando se vende un cuadro:** llega el aviso de Stripe con la dirección de envío → se envía → en Pages CMS se cambia su estado a **Vendido**.
+
+### 4. Estadísticas (GoatCounter)
+1. Crea una cuenta en https://www.goatcounter.com/signup eligiendo un código (p. ej. `myriamarte`).
+2. En Pages CMS → **Textos y contacto** → campo *Código de estadísticas* → escribe ese código.
+3. Ya está. En el panel de GoatCounter se ve: visitas por día, desde dónde llegan (Instagram, Google…), móvil u ordenador, y eventos de interés:
+   - `obra/<cuadro>` → alguien abrió la ficha de ese cuadro
+   - `comprar/<cuadro>` → pulsó «Comprar»
+   - `interes/<cuadro>`, `whatsapp/<cuadro>` → preguntó por él
+   - `compra/completada` → volvió de Stripe tras pagar
+   - `contacto/enviado` → usó el formulario
+
+   GoatCounter no usa cookies, así que no hace falta banner de cookies. Puedes darle a Myriam su propio usuario desde *Settings → Users*.
+
+---
+
+## Desarrollo local
+
+Los contenidos se cargan con `fetch`, así que hay que servir la carpeta (abrir `index.html` con doble clic no funciona):
 
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8000   # → http://localhost:8000
 ```
 
-## Publicar (GitHub Pages)
+## Pendiente de contenido
+- [ ] Email y WhatsApp reales (Pages CMS → Textos y contacto)
+- [ ] Títulos, técnica, medidas, año y precio reales de cada obra
+- [ ] Biografía real
+- [ ] Más obras, con fotos de frente y buena luz
+- [ ] Dominio propio (p. ej. myriamarte.com) → si se añade, cambiar también la URL de redirección en los enlaces de Stripe
 
-Settings → Pages → *Deploy from a branch* → `main` / `(root)`. La web quedará en
-`https://jaimugarte.github.io/WebMyriamArte/`.
-
-## Próximos pasos posibles
-
-- Formulario con envío directo (Formspree o similar) en lugar de abrir el correo
-- Pago online de obras (Stripe Payment Links: un enlace por cuadro, sin servidor)
+## Ideas para más adelante
+- Marcar el cuadro como vendido automáticamente al recibir el pago (webhook de Stripe + GitHub Action)
+- Formulario con envío directo (sin abrir el correo del visitante)
 - Versión en inglés para galerías y compradores internacionales

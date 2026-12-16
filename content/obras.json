@@ -1,0 +1,54 @@
+[
+  {
+    "titulo": "Dos barcas en la bruma",
+    "imagen": "img/obras/barcas.jpg",
+    "estado": "disponible",
+    "precio": null,
+    "enlace_compra": "",
+    "tecnica": "Técnica mixta sobre lienzo",
+    "medidas": "100 × 100 cm",
+    "anio": 2025,
+    "categoria": "paisaje",
+    "descripcion": "Un horizonte casi disuelto entre nubes y agua. Dos pequeñas barcas, tocadas de oro, flotan en un silencio de grises cálidos.",
+    "oculto": false
+  },
+  {
+    "titulo": "Aves del paraíso",
+    "imagen": "img/obras/aves.jpg",
+    "estado": "disponible",
+    "precio": null,
+    "enlace_compra": "",
+    "tecnica": "Relieve y textura sobre lienzo",
+    "medidas": "120 × 110 cm",
+    "anio": 2025,
+    "categoria": "textura",
+    "descripcion": "Pareja de aves modelada en relieve sobre un fondo tostado. La luz rasante revela cada trazo de la materia.",
+    "oculto": false
+  },
+  {
+    "titulo": "Bruma en el soto",
+    "imagen": "img/obras/bosque.jpg",
+    "estado": "disponible",
+    "precio": null,
+    "enlace_compra": "",
+    "tecnica": "Óleo sobre lienzo",
+    "medidas": "80 × 100 cm",
+    "anio": 2024,
+    "categoria": "paisaje",
+    "descripcion": "Árboles junto al agua en una mañana de niebla. Verdes suaves y una luz dorada que se filtra entre las hojas.",
+    "oculto": false
+  },
+  {
+    "titulo": "Marisma dorada",
+    "imagen": "img/obras/marisma.jpg",
+    "estado": "disponible",
+    "precio": null,
+    "enlace_compra": "",
+    "tecnica": "Óleo sobre lienzo",
+    "medidas": "",
+    "anio": 2024,
+    "categoria": "paisaje",
+    "descripcion": "La última luz de la tarde sobre los juncos y el agua quieta de la marisma.",
+    "oculto": false
+  }
+]
