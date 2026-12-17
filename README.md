@@ -27,9 +27,17 @@ img/obras/                 Fotos de los cuadros (se suben desde Pages CMS)
 
 ## Puesta en marcha (una sola vez, la hace Jaime)
 
-### 1. Publicar la web (GitHub Pages)
-Repo → **Settings → Pages** → *Source: Deploy from a branch* → `main` / `(root)` → Save.
-La web quedará en `https://jaimugarte.github.io/WebMyriamArte/` (unos minutos).
+### 1. Publicar la web (Cloudflare Pages, gratis)
+Se usa Cloudflare Pages y no GitHub Pages porque las condiciones de GitHub Pages no permiten webs cuyo fin principal sea vender.
+
+1. Cloudflare → **Workers & Pages** → **Create application** → abajo, **Continue to Pages / Get started** → **Import an existing Git repository**.
+2. **GitHub** → autorizar (basta con dar acceso solo a `WebMyriamArte`) → elegir el repo → **Begin setup**.
+3. **Project name**: `myriam-abris` (será `https://myriam-abris.pages.dev`). **Production branch**: `main`.
+4. **Framework preset**: *None*. **Build command**: vacío. **Build output directory**: vacío (o `/`).
+5. **Save and Deploy**. En 1 minuto la web está publicada.
+
+Cada cambio en `main` (incluidos los que se guardan desde Pages CMS) se publica solo en 1–2 minutos.
+Dominio propio: proyecto → **Custom domains** → *Set up a custom domain*.
 
 ### 2. Panel de edición (Pages CMS)
 1. Entra en https://app.pagescms.org con tu cuenta de GitHub e instala la app de Pages CMS **solo** en el repo `WebMyriamArte`.
@@ -52,7 +60,7 @@ Cada vez que se guarda, el cambio se sube al repo y la web se actualiza en 1–2
    - ✅ **Requerir número de teléfono** (útil para el transportista).
    - ✅ **Limitar el número de pagos → 1** (es una obra única: el enlace se desactiva tras la venta).
 3. Pestaña **Después del pago** → *No mostrar página de confirmación, redirigir a tu web* →
-   `https://jaimugarte.github.io/WebMyriamArte/?compra=ok`
+   `https://myriam-abris.pages.dev/?compra=ok (o el dominio propio + `/?compra=ok`)`
 4. Crear enlace → copiarlo → en Pages CMS pegarlo en el campo **Enlace de pago de Stripe** del cuadro y poner el **Precio**.
 
 Si un cuadro no tiene enlace, la ficha muestra solo «Me interesa» / WhatsApp (venta por consulta, transferencia o Bizum).
